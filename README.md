@@ -1,128 +1,71 @@
-🍹 DrinkMaster - Inteligentna Wyszukiwarka Koktajli
-Projekt zaliczeniowy z przedmiotu: Systemy Wyszukiwawcze
+# 🍹 DrinkMaster - Inteligentna Wyszukiwarka Koktajli
 
-📋 Opis Projektu
-DrinkMaster to interaktywna wyszukiwarka koktajli stworzona w celu uproszczenia i uprzyjemnienia odkrywania nowych przepisów. Aplikacja wykorzystuje techniki NLP (Natural Language Processing) oraz Information Retrieval (TF-IDF, podobieństwo cosinusowe) do inteligentnego dopasowywania drinków do zapytań użytkownika.
+**Projekt zaliczeniowy z przedmiotu: Systemy Wyszukiwawcze**
 
-Główne Funkcjonalności
-Zaawansowane Wyszukiwanie i Filtrowanie
+## 📋 Opis Projektu
+[cite_start]DrinkMaster to zaawansowana, interaktywna wyszukiwarka koktajli stworzona w celu uproszczenia odkrywania nowych przepisów[cite: 1]. [cite_start]Aplikacja wykorzystuje techniki NLP i Information Retrieval do inteligentnego wyszukiwania na podstawie nazw, składników oraz instrukcji przygotowania[cite: 1].
 
-Filtrowanie według typu alkoholu, kategorii, rodzaju szkła oraz trudności wykonania.
+### Główne Funkcjonalności
+* **Zaawansowane Wyszukiwanie i Filtrowanie**: Filtrowanie według typu alkoholu, kategorii, rodzaju szkła oraz trudności wykonania.
+* [cite_start]**Wsparcie Wielojęzyczne**: Automatyczne wykrywanie języka polskiego w zapytaniu i tłumaczenie go na angielski w celu przeszukania bazy[cite: 1].
+* [cite_start]**Ranking TF-IDF**: System oblicza podobieństwo cosinusowe między zapytaniem a bazą przepisów, aby wyświetlić najbardziej trafne wyniki[cite: 1].
+* **Analiza Sentymentu**: Ocena "vibe'u" koktajlu (pozytywny/neutralny) na podstawie analizy tekstu instrukcji za pomocą TextBlob.
+* **Korekcja Pisowni**: Wykorzystanie algorytmu Levenshteina do sugerowania poprawnych nazw koktajli przy wykryciu literówek.
 
-Wyszukiwanie tekstowe oparte na TF-IDF (przeszukuje nazwy, składniki i instrukcje).
+## 🔧 Technologie
+### Backend & Core
+* [cite_start]**Python 3.8+** [cite: 1]
+* **Streamlit**: Interaktywny interfejs użytkownika.
+* **SQLite**: Lokalna baza danych przepisów.
+* **pandas**: Analiza i manipulacja danymi.
 
-Dynamiczny suwak minimalnego sentymentu (poziom "pozytywnego vibe'u" drinka).
+### NLP & Machine Learning
+* **scikit-learn**: Wektoryzacja TF-IDF i podobieństwo cosinusowe.
+* **spaCy**: Przetwarzanie języka naturalnego (model `en_core_web_sm`).
+* **TextBlob**: Analiza sentymentu instrukcji.
+* **python-Levenshtein**: Obliczanie odległości edycyjnej.
 
-Wsparcie Wielojęzyczne
+### Tłumaczenia i Wizualizacja
+* **deep-translator**: Stabilna integracja z Google Translate API.
+* **Plotly**: Interaktywne statystyki i metryki w aplikacji.
 
-Automatyczne wykrywanie języka polskiego w zapytaniu (na podstawie znaków diakrytycznych).
+## 📊 Architektura Systemu
+### 1. Warstwa Danych (`prepare_data.py`)
+Skrypt pobiera dane z zewnętrznego źródła (CSV), a następnie wzbogaca je o nowe cechy:
+* **Sentiment**: Polarity wyliczone z instrukcji za pomocą TextBlob.
+* **Difficulty**: Kategoryzacja na podstawie liczby składników (Easy < 4, Medium < 7, Hard >= 7).
+* **Main Spirit**: Identyfikacja głównego alkoholu na podstawie pierwszego składnika na liście.
 
-Tłumaczenie zapytań na język angielski (silnik wyszukiwarki pracuje na danych EN).
+### 2. Warstwa Logiki (`app.py`)
+Aplikacja przetwarza zapytanie użytkownika w czasie rzeczywistym, wykorzystując buforowanie (`@st.cache_data`) oraz mechanizmy *Rate Limiting* dla API tłumacza, aby zapewnić stabilność działania.
 
-Wyświetlanie wyników, składników i instrukcji w języku polskim.
+## 🚀 Instalacja i Uruchomienie
 
-Podpowiedzi
+### Opcja 1: Google Colab (Rekomendowana)
+1. Otwórz plik `DrinkMaster.ipynb` w środowisku Colab.
+2. W sekcji "Secrets" (ikona 🔑) dodaj klucz `NGROK_AUTH_TOKEN` ze swoim tokenem z panelu ngrok.
+3. Uruchom wszystkie komórki po kolei – otrzymasz publiczny adres URL do aplikacji.
 
-Korekcja literówek i błędów pisowni (algorytm Levenshteina, próba wprowadzenia).
+### Opcja 2: Lokalne Uruchomienie
+1. **Zainstaluj zależności**:
+   ```bash
+   pip install -r requirements.txt
+   python -m spacy download en_core_web_sm
+   [cite_start]``` [cite: 1]
+2. **Przygotuj bazę danych**:
+   ```bash
+   python prepare_data.py
+   [cite_start]``` [cite: 1]
+3. **Uruchom aplikację**:
+   ```bash
+   streamlit run app.py
+   [cite_start]``` [cite: 1]
 
-Analiza Sentymentu i Cechy Dodatkowe
+## 📁 Struktura Projektu
+* [cite_start]`app.py`: Główna logika wyszukiwarki i interfejs Streamlit[cite: 1].
+* `prepare_data.py`: Skrypt ETL do przetwarzania danych i tworzenia bazy SQLite.
+* `requirements.txt`: Lista wymaganych bibliotek.
+* `DrinkMaster.ipynb`: Notebook przygotowany pod środowisko Google Colab.
 
-Ocena "vibe" koktajlu na podstawie instrukcji przygotowania.
-
-Automatyczna kategoryzacja trudności (Easy/Medium/Hard) na podstawie liczby składników.
-
-Identyfikacja głównego alkoholu (Main Spirit).
-
-🔧 Technologie
-Backend & Core
-Python 3.8+
-
-Streamlit – framework do interfejsu webowego.
-
-SQLite – baza danych przechowująca przetworzone przepisy.
-
-pandas – manipulacja i analiza danych.
-
-NLP & Machine Learning
-scikit-learn – wektoryzacja TF-IDF i podobieństwo cosinusowe.
-
-spaCy – zaawansowane przetwarzanie tekstu (model en_core_web_sm).
-
-TextBlob – analiza sentymentu instrukcji.
-
-python-Levenshtein – obliczanie odległości edycyjnej dla sugestii.
-
-Tłumaczenia i Wizualizacja
-deep-translator – stabilne tłumaczenia z wykorzystaniem Google Translate API.
-
-📊 Architektura Systemu
-1. Warstwa Danych (prepare_data.py)
-Plaintext
-
-Dane CSV (URL/Dysk) → Przetwarzanie NLP → cocktails.db (SQLite)
-                         ↓
-                   Dodanie cech:
-                   - sentiment (polarity)
-                   - num_ingredients
-                   - difficulty (Easy/Medium/Hard)
-                   - main_spirit (pierwszy składnik)
-2. Warstwa Logiki (app.py)
-
-Zapytanie użytkownika
-    ↓
-Wykrywanie PL (char check) → Tłumaczenie na EN
-    ↓
-Transformacja TF-IDF → Podobieństwo cosinusowe
-    ↓
-Ranking i Filtrowanie (Alkohol, Szkło, Sentyment)
-    ↓
-Tłumaczenie wyników na PL → Prezentacja (Karty HTML)
-🚀 Instalacja i Uruchomienie
-Opcja 1: Google Colab (Najszybsza)
-Otwórz plik DrinkMaster.ipynb w Google Colab.
-
-Dodaj swój NGROK_AUTH_TOKEN do "Secrets" (ikona klucza) pod nazwą NGROK_AUTH_TOKEN.
-
-Uruchom wszystkie komórki. Aplikacja zostanie udostępniona przez publiczny URL ngrok.
-
-Opcja 2: Lokalne Uruchomienie
-Sklonuj repozytorium i zainstaluj zależności:
-
-Bash
-
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
-Przygotuj bazę danych:
-
-Bash
-
-python prepare_data.py
-Uruchom aplikację:
-
-Bash
-
-streamlit run app.py
-📁 Struktura Projektu
-Plaintext
-
-drinkmaster/
-├── app.py              # Główny kod aplikacji Streamlit
-├── prepare_data.py     # Skrypt przetwarzający dane i tworzący bazę SQLite
-├── requirements.txt    # Lista bibliotek
-├── DrinkMaster.ipynb   # Notebook do uruchomienia w Google Colab
-├── cocktails.db        # Wygenerowana baza danych (SQLite)
-└── README.md           # Dokumentacja projektu
-🎯 Optymalizacja i Stabilność
-Caching: Wykorzystanie @st.cache_data i @st.cache_resource dla przyspieszenia ładowania bazy i translatora (Niestety i tak długo to trwa).
-
-Rate Limiting: Zastosowano dekorator ograniczający liczbę zapytań do API tłumacza (uniknięcie blokad IP).
-
-Retry Logic: System automatycznych powtórek w przypadku błędów sieciowych podczas tłumaczenia.
-
-Bezpieczeństwo: Użycie ast.literal_eval do bezpiecznego parsowania list składników z formatu tekstowego.
-
-👥 Autorzy
-Wiktoria Nowwak
-Projekt stworzony na potrzeby zajęć z  Systemów Wyszukiwawczych.
-
-Miłego wyszukiwania koktajli! 🍹
+---
+**Miłego miksowania! 🍹**
