@@ -1,289 +1,128 @@
-# 🍹 DrinkMaster - Inteligentna Wyszukiwarka Koktajli
+🍹 DrinkMaster - Inteligentna Wyszukiwarka Koktajli
+Projekt zaliczeniowy z przedmiotu: Systemy Wyszukiwawcze
 
-**Projekt zaliczeniowy z przedmiotu: Systemy Wyszukiwawcze**
+📋 Opis Projektu
+DrinkMaster to interaktywna wyszukiwarka koktajli stworzona w celu uproszczenia i uprzyjemnienia odkrywania nowych przepisów. Aplikacja wykorzystuje techniki NLP (Natural Language Processing) oraz Information Retrieval (TF-IDF, podobieństwo cosinusowe) do inteligentnego dopasowywania drinków do zapytań użytkownika.
 
-## 📋 Opis Projektu
+Główne Funkcjonalności
+Zaawansowane Wyszukiwanie i Filtrowanie
 
-DrinkMaster to zaawansowana, interaktywna wyszukiwarka koktajli stworzona w celu uproszczenia i uprzyjemnienia odkrywania nowych drinków. Aplikacja wykorzystuje techniki NLP (Natural Language Processing) i Information Retrieval do inteligentnego wyszukiwania przepisów na koktajle.
+Filtrowanie według typu alkoholu, kategorii, rodzaju szkła oraz trudności wykonania.
 
-### Główne Funkcjonalności
+Wyszukiwanie tekstowe oparte na TF-IDF (przeszukuje nazwy, składniki i instrukcje).
 
-1. **Zaawansowane Wyszukiwanie i Filtrowanie**
-   - Filtrowanie według typu alkoholu, kategorii, rodzaju szkła, trudności wykonania
-   - Inteligentne wyszukiwanie tekstowe z wykorzystaniem TF-IDF
-   - Wyszukiwanie po składnikach, nazwach, instrukcjach
+Dynamiczny suwak minimalnego sentymentu (poziom "pozytywnego vibe'u" drinka).
 
-2. **Wsparcie Wielojęzyczne**
-   - Automatyczne wykrywanie języka zapytania
-   - Tłumaczenie zapytań na język angielski
-   - Wyświetlanie wyników w języku polskim
+Wsparcie Wielojęzyczne
 
-3. **Inteligentne Podpowiedzi**
-   - Korekcja literówek (algorytm Levenshteina)
-   - Sugestie podobnych nazw koktajli
-   - Wykrywanie i obsługa błędów pisowni
+Automatyczne wykrywanie języka polskiego w zapytaniu (na podstawie znaków diakrytycznych).
 
-4. **Analiza Sentymentu**
-   - Ocena "vibe" koktajlu na podstawie opisu
-   - Filtrowanie według pozytywności/neutralności
+Tłumaczenie zapytań na język angielski (silnik wyszukiwarki pracuje na danych EN).
 
-5. **Szczegółowe Informacje**
-   - Lista składników z tłumaczeniem
-   - Instrukcje przygotowania
-   - Miniaturki obrazków
-   - Poziom trudności (łatwy/średni/trudny)
+Wyświetlanie wyników, składników i instrukcji w języku polskim.
 
-## 🔧 Technologie
+Podpowiedzi
 
-### Backend & Core
-- **Python 3.8+**
-- **Streamlit** - framework do tworzenia interaktywnych aplikacji webowych
-- **SQLite** - baza danych z przepisami
-- **pandas** - analiza i manipulacja danymi
+Korekcja literówek i błędów pisowni (algorytm Levenshteina, próba wprowadzenia).
 
-### NLP & Machine Learning
-- **scikit-learn** - TF-IDF vectorization, cosine similarity
-- **spaCy** - zaawansowane przetwarzanie języka naturalnego
-- **TextBlob** - analiza sentymentu
-- **python-Levenshtein** - obliczanie odległości edycyjnej
+Analiza Sentymentu i Cechy Dodatkowe
 
-### Tłumaczenia i Wizualizacja
-- **googletrans (4.0.0rc1)** - tłumaczenie wielojęzyczne
-- **plotly** - interaktywne wykresy i wizualizacje
+Ocena "vibe" koktajlu na podstawie instrukcji przygotowania.
 
-### Deployment
-- **pyngrok** - publiczne udostępnianie aplikacji przez tunel
-- **psutil** - zarządzanie procesami
+Automatyczna kategoryzacja trudności (Easy/Medium/Hard) na podstawie liczby składników.
 
-## 📊 Architektura Systemu
+Identyfikacja głównego alkoholu (Main Spirit).
 
-### 1. Warstwa Danych
-```
-final_cocktails.csv → Przetwarzanie → cocktails.db (SQLite)
+🔧 Technologie
+Backend & Core
+Python 3.8+
+
+Streamlit – framework do interfejsu webowego.
+
+SQLite – baza danych przechowująca przetworzone przepisy.
+
+pandas – manipulacja i analiza danych.
+
+NLP & Machine Learning
+scikit-learn – wektoryzacja TF-IDF i podobieństwo cosinusowe.
+
+spaCy – zaawansowane przetwarzanie tekstu (model en_core_web_sm).
+
+TextBlob – analiza sentymentu instrukcji.
+
+python-Levenshtein – obliczanie odległości edycyjnej dla sugestii.
+
+Tłumaczenia i Wizualizacja
+deep-translator – stabilne tłumaczenia z wykorzystaniem Google Translate API.
+
+📊 Architektura Systemu
+1. Warstwa Danych (prepare_data.py)
+Plaintext
+
+Dane CSV (URL/Dysk) → Przetwarzanie NLP → cocktails.db (SQLite)
                          ↓
                    Dodanie cech:
-                   - sentiment (TextBlob)
+                   - sentiment (polarity)
                    - num_ingredients
-                   - difficulty
-                   - main_spirit
-```
+                   - difficulty (Easy/Medium/Hard)
+                   - main_spirit (pierwszy składnik)
+2. Warstwa Logiki (app.py)
 
-### 2. Warstwa Przetwarzania
-```
 Zapytanie użytkownika
     ↓
-Wykrywanie języka (googletrans)
+Wykrywanie PL (char check) → Tłumaczenie na EN
     ↓
-Tłumaczenie na EN (jeśli potrzebne)
+Transformacja TF-IDF → Podobieństwo cosinusowe
     ↓
-TF-IDF Vectorization
+Ranking i Filtrowanie (Alkohol, Szkło, Sentyment)
     ↓
-Cosine Similarity
-    ↓
-Ranking wyników
-    ↓
-Tłumaczenie na PL
-    ↓
-Wyświetlenie
-```
+Tłumaczenie wyników na PL → Prezentacja (Karty HTML)
+🚀 Instalacja i Uruchomienie
+Opcja 1: Google Colab (Najszybsza)
+Otwórz plik DrinkMaster.ipynb w Google Colab.
 
-### 3. Warstwa Prezentacji
-```
-Streamlit UI
-    ├── Sidebar (Filtry)
-    ├── Search Input
-    ├── Statistics Display
-    └── Results Cards (HTML/CSS)
-```
+Dodaj swój NGROK_AUTH_TOKEN do "Secrets" (ikona klucza) pod nazwą NGROK_AUTH_TOKEN.
 
-## 🚀 Instalacja i Uruchomienie
+Uruchom wszystkie komórki. Aplikacja zostanie udostępniona przez publiczny URL ngrok.
 
-### Opcja 1: Google Colab (Zalecana)
+Opcja 2: Lokalne Uruchomienie
+Sklonuj repozytorium i zainstaluj zależności:
 
-1. Otwórz notebook w Google Colab
-2. Dodaj `NGROK_AUTH_TOKEN` do Colab Secrets:
-   - Kliknij ikonę 🔑 po lewej stronie
-   - Dodaj secret: `NGROK_AUTH_TOKEN` = `<twój_token>`
-   - Token pobierz z: https://dashboard.ngrok.com/get-started/your-authtoken
+Bash
 
-3. Uruchom wszystkie komórki po kolei:
-   ```python
-   # Sekcja 1: Instalacja bibliotek
-   # Sekcja 2: Import
-   # Sekcja 3: Przygotowanie danych
-   # Sekcja 4: Utworzenie app.py
-   # Sekcja 5: Uruchomienie z ngrok
-   ```
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+Przygotuj bazę danych:
 
-4. Otrzymasz publiczny URL do aplikacji
+Bash
 
-### Opcja 2: Lokalne Uruchomienie
+python prepare_data.py
+Uruchom aplikację:
 
-1. Sklonuj repozytorium:
-   ```bash
-   git clone <repo-url>
-   cd drinkmaster
-   ```
+Bash
 
-2. Zainstaluj zależności:
-   ```bash
-   pip install -r requirements.txt
-   python -m spacy download en_core_web_sm
-   ```
+streamlit run app.py
+📁 Struktura Projektu
+Plaintext
 
-3. Przygotuj bazę danych:
-   ```bash
-   python prepare_data.py
-   ```
-
-4. Uruchom aplikację:
-   ```bash
-   streamlit run app.py
-   ```
-
-5. Aplikacja otworzy się w przeglądarce pod adresem `http://localhost:8501`
-
-## 📁 Struktura Projektu
-
-```
 drinkmaster/
-├── app.py                      # Główna aplikacja Streamlit
-├── requirements.txt            # Zależności Python
-├── DrinkMaster_Notebook.md     # Notebook dla Colab
-├── README.md                   # Dokumentacja
-├── cocktails.db                # Baza danych (generowana)
-└── prepare_data.py             # Skrypt przygotowania danych (opcjonalny)
-```
+├── app.py              # Główny kod aplikacji Streamlit
+├── prepare_data.py     # Skrypt przetwarzający dane i tworzący bazę SQLite
+├── requirements.txt    # Lista bibliotek
+├── DrinkMaster.ipynb   # Notebook do uruchomienia w Google Colab
+├── cocktails.db        # Wygenerowana baza danych (SQLite)
+└── README.md           # Dokumentacja projektu
+🎯 Optymalizacja i Stabilność
+Caching: Wykorzystanie @st.cache_data i @st.cache_resource dla przyspieszenia ładowania bazy i translatora (Niestety i tak długo to trwa).
 
-## 🔍 Jak Działa Wyszukiwanie?
+Rate Limiting: Zastosowano dekorator ograniczający liczbę zapytań do API tłumacza (uniknięcie blokad IP).
 
-### 1. Preprocessing Zapytania
-```python
-query = "pomarańcza"  # Zapytanie użytkownika
-↓
-detected_lang = detect(query)  # Wykrycie: 'pl'
-↓
-processed_query = translate(query, dest='en')  # "orange"
-```
+Retry Logic: System automatycznych powtórek w przypadku błędów sieciowych podczas tłumaczenia.
 
-### 2. TF-IDF Vectorization
-```python
-corpus = [
-    "instructions + name + main_spirit + ingredients",
-    "instructions + name + main_spirit + ingredients",
-    ...
-]
-↓
-vectorizer = TfidfVectorizer(stop_words='english')
-tfidf_matrix = vectorizer.fit_transform(corpus)
-query_vec = vectorizer.transform([processed_query])
-```
+Bezpieczeństwo: Użycie ast.literal_eval do bezpiecznego parsowania list składników z formatu tekstowego.
 
-### 3. Similarity Scoring
-```python
-cosine_sim = cosine_similarity(query_vec, tfidf_matrix)
-↓
-results = df[cosine_sim > 0].sort_values(by='score', ascending=False)
-```
+👥 Autorzy
+Wiktoria Nowwak
+Projekt stworzony na potrzeby zajęć z  Systemów Wyszukiwawczych.
 
-### 4. Spell Correction (Levenshtein)
-```python
-suggestions = [
-    name for name in cocktail_names 
-    if levenshtein_distance(query, name) < 3
-]
-```
-
-## 🎯 Metryki i Optymalizacja
-
-### Mechanizmy Cachingu
-- `@st.cache_data` - buforowanie DataFrames, TF-IDF
-- `@st.cache_resource` - buforowanie Translator
-- `translation_cache` - słownik z przetłumaczonymi frazami
-
-### Rate Limiting
-```python
-@rate_limit(max_per_second=5)
-def cached_translate(text):
-    # Maksymalnie 5 wywołań API/sekundę
-```
-
-### Retry Logic
-```python
-for attempt in range(max_retries=3):
-    try:
-        translated = translator.translate(text)
-        break
-    except Exception:
-        time.sleep(1)
-```
-
-## 📈 Przykładowe Statystyki
-
-Po załadowaniu danych (~550 koktajli):
-- **Liczba przepisów**: 550+
-- **Kategorie**: 11 (Cocktail, Shot, Coffee/Tea, etc.)
-- **Średni sentyment**: 0.15 (lekko pozytywny)
-- **Typy szkła**: 30+ (Martini, Highball, etc.)
-
-## 🐛 Znane Problemy i Rozwiązania
-
-### Problem: "googletrans stopped working"
-**Przyczyna:** Niestabilne API w nowszych wersjach  
-**Rozwiązanie:** Użyj `googletrans==4.0.0rc1`
-
-### Problem: "Port 8501 already in use"
-**Przyczyna:** Poprzednia instancja Streamlit nadal działa  
-**Rozwiązanie:** Uruchom `cleanup()` lub zrestartuj notebook
-
-### Problem: Wolne tłumaczenia
-**Przyczyna:** Rate limiting Google Translate API  
-**Rozwiązanie:** Zaimplementowany cache + retry logic
-
-### Problem: Błędy TF-IDF przy pustych wynikach
-**Przyczyna:** Brak contentu po filtrowaniu  
-**Rozwiązanie:** Dodano sprawdzanie `if vectorizer is not None`
-
-## 🔐 Bezpieczeństwo
-
-- Tokeny ngrok przechowywane w Colab Secrets (nie w kodzie)
-- Bezpieczna ewaluacja stringów (`ast.literal_eval` zamiast `eval`)
-- Sanityzacja inputów użytkownika
-- Rate limiting dla API calls
-
-## 📊 Możliwe Rozszerzenia
-
-### Funkcjonalności do dodania:
-1. **Rekomendacje personalizowane** - ML model uczący się preferencji
-2. **Tworzenie własnych przepisów** - CRUD operations
-3. **Sharing & Social** - udostępnianie ulubionych koktajli
-4. **AR Preview** - wizualizacja koktajlu w AR
-5. **Kalorie & Nutrition** - wartości odżywcze
-6. **Batch preparation** - przygotowanie dla wielu osób
-
-### Usprawnienia techniczne:
-1. **PostgreSQL** zamiast SQLite dla lepszej skalowalności
-2. **Redis** dla distributed caching
-3. **Elasticsearch** dla zaawansowanego wyszukiwania
-4. **Docker** containerization
-5. **CI/CD** pipeline
-
-## 📝 Licencja
-
-Projekt edukacyjny - Systemy Wyszukiwawcze  
-Dane źródłowe: TheCocktailDB API
-
-## 👥 Autorzy
-
-Projekt stworzony na potrzeby kursu Systemy Wyszukiwawcze.
-
-## 🙏 Podziękowania
-
-- **TheCocktailDB** - za API z danymi o koktajlach
-- **Streamlit** - za prosty framework do tworzenia UI
-- **Google Translate** - za API tłumaczeń
-- **scikit-learn** - za narzędzia ML/NLP
-
----
-
-**Miłego wyszukiwania koktajli! 🍹**
+Miłego wyszukiwania koktajli! 🍹
