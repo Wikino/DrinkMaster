@@ -3,18 +3,18 @@
 **Projekt zaliczeniowy z przedmiotu: Systemy Wyszukiwawcze**
 
 ## 📋 Opis Projektu
-[cite_start]DrinkMaster to zaawansowana, interaktywna wyszukiwarka koktajli stworzona w celu uproszczenia odkrywania nowych przepisów[cite: 1]. [cite_start]Aplikacja wykorzystuje techniki NLP i Information Retrieval do inteligentnego wyszukiwania na podstawie nazw, składników oraz instrukcji przygotowania[cite: 1].
+DrinkMaster to zaawansowana, interaktywna wyszukiwarka koktajli stworzona w celu uproszczenia odkrywania nowych przepisów. Aplikacja wykorzystuje techniki NLP i Information Retrieval do inteligentnego wyszukiwania na podstawie nazw, składników oraz instrukcji przygotowania
 
 ### Główne Funkcjonalności
 * **Zaawansowane Wyszukiwanie i Filtrowanie**: Filtrowanie według typu alkoholu, kategorii, rodzaju szkła oraz trudności wykonania.
-* [cite_start]**Wsparcie Wielojęzyczne**: Automatyczne wykrywanie języka polskiego w zapytaniu i tłumaczenie go na angielski w celu przeszukania bazy[cite: 1].
-* [cite_start]**Ranking TF-IDF**: System oblicza podobieństwo cosinusowe między zapytaniem a bazą przepisów, aby wyświetlić najbardziej trafne wyniki[cite: 1].
+* **Wsparcie Wielojęzyczne**: Automatyczne wykrywanie języka polskiego w zapytaniu i tłumaczenie go na angielski w celu przeszukania bazy.
+* **Ranking TF-IDF**: System oblicza podobieństwo cosinusowe między zapytaniem a bazą przepisów, aby wyświetlić najbardziej trafne wyniki.
 * **Analiza Sentymentu**: Ocena "vibe'u" koktajlu (pozytywny/neutralny) na podstawie analizy tekstu instrukcji za pomocą TextBlob.
 * **Korekcja Pisowni**: Wykorzystanie algorytmu Levenshteina do sugerowania poprawnych nazw koktajli przy wykryciu literówek.
 
 ## 🔧 Technologie
 ### Backend & Core
-* [cite_start]**Python 3.8+** [cite: 1]
+* **Python 3.8+** 
 * **Streamlit**: Interaktywny interfejs użytkownika.
 * **SQLite**: Lokalna baza danych przepisów.
 * **pandas**: Analiza i manipulacja danymi.
@@ -51,18 +51,18 @@ Aplikacja przetwarza zapytanie użytkownika w czasie rzeczywistym, wykorzystują
    ```bash
    pip install -r requirements.txt
    python -m spacy download en_core_web_sm
-   [cite_start]``` [cite: 1]
+   ``` 
 2. **Przygotuj bazę danych**:
    ```bash
    python prepare_data.py
-   [cite_start]``` [cite: 1]
+   ``` 
 3. **Uruchom aplikację**:
    ```bash
    streamlit run app.py
-   [cite_start]``` [cite: 1]
+   ``` 
 
 ## 📁 Struktura Projektu
-* [cite_start]`app.py`: Główna logika wyszukiwarki i interfejs Streamlit[cite: 1].
+* `app.py`: Główna logika wyszukiwarki i interfejs Streamlit.
 * `prepare_data.py`: Skrypt ETL do przetwarzania danych i tworzenia bazy SQLite.
 * `requirements.txt`: Lista wymaganych bibliotek.
 * `DrinkMaster.ipynb`: Notebook przygotowany pod środowisko Google Colab.
