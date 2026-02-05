@@ -2,70 +2,110 @@
 
 **Projekt zaliczeniowy z przedmiotu: Systemy Wyszukiwawcze**
 
+---
+
 ## 📋 Opis Projektu
-DrinkMaster to zaawansowana, interaktywna wyszukiwarka koktajli stworzona w celu uproszczenia odkrywania nowych przepisów. Aplikacja wykorzystuje techniki NLP i Information Retrieval do inteligentnego wyszukiwania na podstawie nazw, składników oraz instrukcji przygotowania
+
+DrinkMaster to interaktywna wyszukiwarka koktajli stworzona w celu uproszczenia odkrywania nowych przepisów. Aplikacja wykorzystuje techniki NLP do inteligentnego wyszukiwania na podstawie nazw, składników oraz instrukcji przygotowania.
 
 ### Główne Funkcjonalności
-* **Zaawansowane Wyszukiwanie i Filtrowanie**: Filtrowanie według typu alkoholu, kategorii, rodzaju szkła oraz trudności wykonania.
-* **Wsparcie Wielojęzyczne**: Automatyczne wykrywanie języka polskiego w zapytaniu i tłumaczenie go na angielski w celu przeszukania bazy.
-* **Ranking TF-IDF**: System oblicza podobieństwo cosinusowe między zapytaniem a bazą przepisów, aby wyświetlić najbardziej trafne wyniki.
-* **Analiza Sentymentu**: Ocena "vibe'u" koktajlu (pozytywny/neutralny) na podstawie analizy tekstu instrukcji za pomocą TextBlob.
-* **Korekcja Pisowni**: Wykorzystanie algorytmu Levenshteina do sugerowania poprawnych nazw koktajli przy wykryciu literówek.
 
-## 🔧 Technologie
-### Backend & Core
-* **Python 3.8+** 
-* **Streamlit**: Interaktywny interfejs użytkownika.
-* **SQLite**: Lokalna baza danych przepisów.
-* **pandas**: Analiza i manipulacja danymi.
+* **Zaawansowane Wyszukiwanie**: Wykorzystanie wektoryzacji TF-IDF i podobieństwa cosinusowego do rankingu wyników.
+* **Wsparcie Wielojęzyczne**: Automatyczne wykrywanie języka polskiego i tłumaczenie zapytań na angielski.
+* **Analiza Sentymentu**: Ocena "vibe'u" koktajlu na podstawie instrukcji (pozytywny, neutralny, negatywny).
+* **Korekcja Pisowni**: Sugerowanie poprawnych nazw za pomocą algorytmu Levenshteina.
 
-### NLP & Machine Learning
-* **scikit-learn**: Wektoryzacja TF-IDF i podobieństwo cosinusowe.
-* **spaCy**: Przetwarzanie języka naturalnego (model `en_core_web_sm`).
-* **TextBlob**: Analiza sentymentu instrukcji.
-* **python-Levenshtein**: Obliczanie odległości edycyjnej.
-
-### Tłumaczenia i Wizualizacja
-* **deep-translator**: Stabilna integracja z Google Translate API.
-* **Plotly**: Interaktywne statystyki i metryki w aplikacji.
-
-## 📊 Architektura Systemu
-### 1. Warstwa Danych (`prepare_data.py`)
-Skrypt pobiera dane z zewnętrznego źródła (CSV), a następnie wzbogaca je o nowe cechy:
-* **Sentiment**: Polarity wyliczone z instrukcji za pomocą TextBlob.
-* **Difficulty**: Kategoryzacja na podstawie liczby składników (Easy < 4, Medium < 7, Hard >= 7).
-* **Main Spirit**: Identyfikacja głównego alkoholu na podstawie pierwszego składnika na liście.
-
-### 2. Warstwa Logiki (`app.py`)
-Aplikacja przetwarza zapytanie użytkownika w czasie rzeczywistym, wykorzystując buforowanie (`@st.cache_data`) oraz mechanizmy *Rate Limiting* dla API tłumacza, aby zapewnić stabilność działania.
+---
 
 ## 🚀 Instalacja i Uruchomienie
 
-### Opcja 1: Google Colab (Rekomendowana)
-1. Otwórz plik `DrinkMaster.ipynb` w środowisku Colab.
-2. W sekcji "Secrets" (ikona 🔑) dodaj klucz `NGROK_AUTH_TOKEN` ze swoim tokenem z panelu ngrok.
-3. Uruchom wszystkie komórki po kolei – otrzymasz publiczny adres URL do aplikacji.
+### Opcja 1: Lokalnie (Twój Komputer)
 
-### Opcja 2: Lokalne Uruchomienie
-1. **Zainstaluj zależności**:
-   ```bash
-   pip install -r requirements.txt
-   python -m spacy download en_core_web_sm
-   ``` 
-2. **Przygotuj bazę danych**:
-   ```bash
-   python prepare_data.py
-   ``` 
-3. **Uruchom aplikację**:
-   ```bash
-   streamlit run app.py
-   ``` 
+#### 1. Przygotowanie środowiska
 
-## 📁 Struktura Projektu
-* `app.py`: Główna logika wyszukiwarki i interfejs Streamlit.
-* `prepare_data.py`: Skrypt ETL do przetwarzania danych i tworzenia bazy SQLite.
-* `requirements.txt`: Lista wymaganych bibliotek.
-* `DrinkMaster.ipynb`: Notebook przygotowany pod środowisko Google Colab.
+* Upewnij się, że masz zainstalowanego Pythona (wersja 3.10+).
+* Pobierz pliki projektu do jednego folderu.
+
+#### 2. Instalacja bibliotek
+
+Otwórz terminal w folderze projektu i wpisz:
+
+```bash
+pip install -r requirements.txt
+```
+
+#### 3. Baza danych
+
+* Upewnij się, że w głównym folderze znajduje się plik `cocktails.db`. 
+* Jeśli go nie ma, musisz najpierw uruchomić skrypt przetwarzający dane z notebooka (`DrinkMaster.ipynb`), aby wygenerować bazę.
+
+#### 4. Uruchomienie
+
+Wpisz w terminalu:
+
+```bash
+streamlit run app.py
+```
+
+Aplikacja otworzy się w przeglądarce pod adresem: `http://localhost:8501`
 
 ---
-**Miłego miksowania! 🍹**
+
+### Opcja 2: Google Colab (Chmura)
+
+#### 1. Otwórz plik
+
+Wgraj plik `DrinkMaster.ipynb` do środowiska Google Colab.
+
+#### 2. Dodaj Token Ngrok
+
+* Zarejestruj się na stronie [ngrok.com](https://ngrok.com) i skopiuj swój Authtoken.
+* W Colabie kliknij ikonę klucza (Secrets) po lewej stronie panelu.
+* Dodaj nowy klucz o nazwie `NGROK_AUTH_TOKEN` i wklej swój token w pole wartości.
+
+#### 3. Uruchom wszystko
+
+Wybierz z górnego menu `Runtime` → `Run all` (Środowisko wykonawcze → Uruchom wszystko).
+
+#### 4. Link publiczny
+
+Po zakończeniu wykonywania komórek, na samym dole pojawi się link z końcówką `.ngrok-free.dev`. Kliknij go, aby przejść do gotowej aplikacji.
+
+---
+
+## 📁 Struktura Projektu
+
+```
+DrinkMaster/
+├── app.py                 # Główna aplikacja Streamlit
+├── DrinkMaster.ipynb      # Notebook z przetwarzaniem danych
+├── cocktails.db           # Baza danych SQLite z koktajlami
+├── requirements.txt       # Lista wymaganych bibliotek
+└── README.md             # Ten plik
+```
+
+---
+
+## 🛠️ Technologie
+
+* **Python 3.10+**
+* **Streamlit** - interfejs webowy
+* **scikit-learn** - TF-IDF i podobieństwo cosinusowe
+* **SQLite** - baza danych
+* **langdetect** - wykrywanie języka
+* **googletrans** - tłumaczenie zapytań
+* **TextBlob** - analiza sentymentu
+
+---
+
+## 📝 Wymagania Systemowe
+
+* Python 3.10 lub nowszy
+* 2 GB RAM (minimum)
+* Połączenie internetowe (dla tłumaczenia i Colab)
+
+---
+
+## 🤝 Autor
+
+inż. Wiktoria Nowak

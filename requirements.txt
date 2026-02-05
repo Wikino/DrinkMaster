@@ -6,9 +6,5 @@ textblob>=0.17.1
 pyngrok>=6.0.0
 python-Levenshtein>=0.21.0
 plotly>=5.17.0
-# Użyj jednej z tych opcji dla tłumaczeń:
-# Opcja 1 (zalecana dla Colab):
-# googletrans==4.0.0rc1
-# Opcja 2 (alternatywa - deep-translator, bardziej stabilna):
 deep-translator>=1.11.4
 psutil>=5.9.0
